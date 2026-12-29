@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SwapMystery is a peer-to-peer surprise exchange for digital items. Deposit, roll, and receive an item of equal or higher value.">
+  <meta name="theme-color" content="#090b0a">
+  <title>SwapMystery — Trade the familiar. Unbox the unexpected.</title>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="3"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 20 6v5c0 5.1-3.3 8.5-8 10-4.7-1.5-8-4.9-8-10V6l8-3Z"/>
+        <path d="m8.5 12 2.2 2.2 4.8-5"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.2 4.2L19 7"/>
+      </symbol>
+      <symbol id="icon-box" viewBox="0 0 24 24">
+        <path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z"/>
+        <path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.25l9 4.5"/>
+      </symbol>
+      <symbol id="icon-skin" viewBox="0 0 24 24">
+        <path d="m3 14 11-7 6 1-1 3-4 1-2 4-3 1-1-3-5 3-2-3Z"/>
+        <path d="m13 16 2 5h3l-1-7M7 12l-1-3"/>
+      </symbol>
+      <symbol id="icon-gift" viewBox="0 0 24 24">
+        <rect x="3" y="8" width="18" height="13" rx="2"/>
+        <path d="M12 8v13M3 12h18M7.5 8C5 8 4 6.8 4 5.5S5 3 6.5 3C9 3 12 8 12 8M16.5 8C19 8 20 6.8 20 5.5S19 3 17.5 3C15 3 12 8 12 8"/>
+      </symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15" r="5"/>
+        <path d="m11.5 11.5 8-8M16 7l3 3M14 9l2 2"/>
+      </symbol>
+      <symbol id="icon-subscription" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <path d="m10 9 5 3-5 3V9ZM7 1h10"/>
+      </symbol>
+      <symbol id="icon-deposit" viewBox="0 0 24 24">
+        <path d="M12 3v11M7 9l5 5 5-5M5 15v5h14v-5"/>
+      </symbol>
+      <symbol id="icon-scale" viewBox="0 0 24 24">
+        <path d="M12 3v18M5 6h14M5 6l-3 7h6L5 6ZM19 6l-3 7h6l-3-7ZM7 21h10"/>
+        <path d="M2 13c.5 2 5.5 2 6 0M16 13c.5 2 5.5 2 6 0"/>
+      </symbol>
+      <symbol id="icon-transfer" viewBox="0 0 24 24">
+        <path d="M4 7h14M14 3l4 4-4 4M20 17H6M10 13l-4 4 4 4"/>
+      </symbol>
+      <symbol id="icon-fraud" viewBox="0 0 24 24">
+        <path d="M12 3 20 6v5c0 5.1-3.3 8.5-8 10-4.7-1.5-8-4.9-8-10V6l8-3Z"/>
+        <path d="M12 7v6M12 17h.01"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="m4 7 8 6 8-6"/>
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2ZM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17Z"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="12" rx="2"/>
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+      </symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3"/>
+        <path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 4.5a3 3 0 0 1 0 7M17 13a5 5 0 0 1 4 4.9V20"/>
+      </symbol>
+      <symbol id="icon-reroll" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M4 17v-5h5"/>
+        <path d="M6.1 8a7 7 0 0 1 11.7-1L20 12M4 12l2.2 5a7 7 0 0 0 11.7-1"/>
+        <path d="m10 10 4 2-4 2v-4Z"/>
+      </symbol>
+      <symbol id="icon-badge" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="6"/>
+        <path d="m8 14-1 8 5-3 5 3-1-8M9.5 9l1.6 1.6L14.8 7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="top" class="page-shell">
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="SwapMystery home">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="m18 3 13 7.2v15.6L18 33 5 25.8V10.2L18 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m5 10.2 13 7.3 13-7.3M18 17.5V33" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M14.2 10.1c.3-2.6 4.6-3.2 6.1-1.1 1.7 2.5-2.3 3.4-2.3 5.4M18 17.2v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Swap<span>Mystery</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#demo">Demo</a>
+          <a href="#battle">Battle Mode</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#trust">Trust</a>
+          <a href="#categories">Categories</a>
+          <a href="#referrals">Referrals</a>
+        </nav>
+        <a class="button button-small button-outline header-cta" href="#waitlist">Join waitlist</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow hero-eyebrow"><span class="status-dot"></span>Peer-to-peer. Surprise-delivered.</div>
+            <h1 id="hero-title">Trade the familiar.<br><span>Unbox the unexpected.</span></h1>
+            <p class="hero-subtitle">Swap transferable digital items for surprises in the same category and value band. Escrow-protected, and never worth less than what you put in.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#demo">Try the demo<svg class="icon"><use href="#icon-arrow"></use></svg></a>
+              <a class="button button-secondary" href="#waitlist">Join the waitlist</a>
+            </div>
+            <div class="hero-assurances" aria-label="Platform benefits">
+              <span><svg class="icon"><use href="#icon-shield"></use></svg>Value protected</span>
+              <span><svg class="icon"><use href="#icon-lock"></use></svg>Two-sided escrow</span>
+              <span><svg class="icon"><use href="#icon-spark"></use></svg>Real surprise</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="A CS2 skin and a mystery item swapping through a secure mystery box" role="img">
+            <div class="swap-stage" aria-hidden="true">
+              <div class="stage-grid"></div>
+              <div class="stage-topline">
+                <span><span class="status-dot"></span>SECURE SWAP IN PROGRESS</span>
+                <span class="stage-band">€25–50</span>
+              </div>
+
+              <svg class="swap-orbit" viewBox="0 0 520 520">
+                <defs>
+                  <linearGradient id="orbitGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#c8ff56" stop-opacity=".06"/>
+                    <stop offset=".5" stop-color="#c8ff56" stop-opacity=".65"/>
+                    <stop offset="1" stop-color="#c8ff56" stop-opacity=".06"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="260" cy="260" r="173" fill="none" stroke="url(#orbitGradient)" stroke-width="1.5" stroke-dasharray="4 10"/>
+                <path d="M107 178a173 173 0 0 1 276-48" fill="none" stroke="#c8ff56" stroke-opacity=".4" stroke-width="1.5"/>
+                <path d="m376 116 10 14-17 3" fill="none" stroke="#c8ff56" stroke-opacity=".7" stroke-width="1.5"/>
+                <path d="M413 342a173 173 0 0 1-276 48" fill="none" stroke="#c8ff56" stroke-opacity=".4" stroke-width="1.5"/>
+                <path d="m144 404-10-14 17-3" fill="none" stroke="#c8ff56" stroke-opacity=".7" stroke-width="1.5"/>
+              </svg>
+
+              <div class="floating-item floating-item-send">
+                <div class="floating-label"><span></span>You deposit</div>
+                <div class="mini-item-art">
+                  <svg class="icon"><use href="#icon-skin"></use></svg>
+                </div>
+                <div class="floating-item-info">
+                  <strong>M4A1-S | Player Two</strong>
+                  <span>CS2 SKIN</span>
+                </div>
+                <span class="floating-value">€31.50</span>
+              </div>
+
+              <div class="mystery-box-wrap">
+                <div class="box-aura"></div>
+                <svg class="mystery-box" viewBox="0 0 200 205">
+                  <defs>
+                    <linearGradient id="boxTop" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#d8ff86"/>
+                      <stop offset="1" stop-color="#8fbd35"/>
+                    </linearGradient>
+                    <linearGradient id="boxLeft" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#a8dd43"/>
+                      <stop offset="1" stop-color="#60851e"/>
+                    </linearGradient>
+                    <linearGradient id="boxRight" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#7da92c"/>
+                      <stop offset="1" stop-color="#3b5512"/>
+                    </linearGradient>
+                    <filter id="boxGlow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="4" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <ellipse cx="100" cy="180" rx="64" ry="12" fill="#c8ff56" opacity=".12"/>
+                  <path d="m100 30 72 37-72 38-72-38 72-37Z" fill="url(#boxTop)"/>
+                  <path d="m28 67 72 38v78l-72-39V67Z" fill="url(#boxLeft)"/>
+                  <path d="m172 67-72 38v78l72-39V67Z" fill="url(#boxRight)"/>
+                  <path d="m100 30 72 37-72 38-72-38 72-37ZM28 67l72 38 72-38M100 105v78" fill="none" stroke="#e8ffb9" stroke-opacity=".45" stroke-width="1.5"/>
+                  <path d="M91 77c0-13 22-15 26-3 4 13-16 12-16 25M101 110v1" fill="none" stroke="#172208" stroke-width="8" stroke-linecap="round" filter="url(#boxGlow)"/>
+                  <path d="m48 89 30 16v25l-30-16V89Z" fill="#d9ff8e" opacity=".12"/>
+                </svg>
+                <span class="mystery-status"><span class="status-dot"></span>Matching value</span>
+              </div>
+
+              <div class="floating-item floating-item-receive">
+                <div class="floating-label"><span></span>You receive</div>
+                <div class="mini-item-art mini-item-art-alt">
+                  <svg class="icon"><use href="#icon-skin"></use></svg>
+                </div>
+                <div class="floating-item-info">
+                  <strong>AK-47 | Neon Rider</strong>
+                  <span>CS2 SKIN</span>
+                </div>
+                <span class="floating-value">€44.80</span>
+                <span class="value-delta">+€13.30</span>
+              </div>
+
+              <div class="stage-footer"><svg class="icon"><use href="#icon-shield"></use></svg>Equal or higher value. Every time.</div>
+            </div>
+          </div>
+        </div>
+        <div class="container hero-metrics" aria-label="SwapMystery at a glance">
+          <div><strong>100%</strong><span>value floor</span></div>
+          <div><strong>4</strong><span>digital categories</span></div>
+          <div><strong>2-sided</strong><span>escrow protection</span></div>
+          <p>Built for the items you love.<br>Designed for the ones you haven't met.</p>
+        </div>
+      </section>
+
+      <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="container">
+          <div class="section-heading section-heading-centered reveal">
+            <span class="eyebrow">THE SWAP SIMULATOR</span>
+            <h2 id="demo-title">One deposit. One very good surprise.</h2>
+            <p>Pick a category and value band, then experience a SwapMystery roll. No account or real item needed.</p>
+          </div>
+
+          <div class="demo-shell reveal" aria-label="Interactive SwapMystery demo">
+            <div class="demo-topbar">
+              <div class="demo-product"><span class="demo-product-icon"><svg class="icon"><use href="#icon-box"></use></svg></span><span>Swap simulator<small>See what could be yours</small></span></div>
+              <span class="demo-mode"><span class="status-dot"></span>DEMO MODE</span>
+            </div>
+
+            <ol class="demo-stepper" aria-label="Demo progress">
+              <li class="is-active" data-step="1" aria-current="step"><span>1</span><div>Choose item<small>Category & value</small></div></li>
+              <li data-step="2"><span>2</span><div>Secure & roll<small>Escrow protected</small></div></li>
+              <li data-step="3"><span>3</span><div>Reveal surprise<small>Equal or more</small></div></li>
+            </ol>
+
+            <div class="demo-content">
+              <div class="demo-panel demo-setup" id="demo-setup">
+                <div class="setup-fields">
+                  <fieldset class="category-fieldset">
+                    <legend><span>01</span>What are you depositing?</legend>
+                    <div class="category-options">
+                      <label class="category-option">
+                        <input type="radio" name="category" value="cs2" checked>
+                        <span class="option-content"><svg class="icon"><use href="#icon-skin"></use></svg><span>CS2 Skin<small>Steam items</small></span><span class="radio-indicator"></span></span>
+                      </label>
+                      <label class="category-option">
+                        <input type="radio" name="category" value="gift">
+                        <span class="option-content"><svg class="icon"><use href="#icon-gift"></use></svg><span>Gift Card<small>Digital credit</small></span><span class="radio-indicator"></span></span>
+                      </label>
+                      <label class="category-option">
+                        <input type="radio" name="category" value="game">
+                        <span class="option-content"><svg class="icon"><use href="#icon-key"></use></svg><span>Game Key<small>PC & console</small></span><span class="radio-indicator"></span></span>
+                      </label>
+                      <label class="category-option">
+                        <input type="radio" name="category" value="subscription">
+                        <span class="option-content"><svg class="icon"><use href="#icon-subscription"></use></svg><span>Subscription<small>Digital codes</small></span><span class="radio-indicator"></span></span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="value-fieldset">
+                    <legend><span>02</span>Choose a value range</legend>
+                    <div class="value-options">
+                      <label class="value-option"><input type="radio" name="value-range" value="5-10"><span>€5–10<small>Quick swap</small></span></label>
+                      <label class="value-option"><input type="radio" name="value-range" value="10-25" checked><span>€10–25<small>Sweet spot</small></span></label>
+                      <label class="value-option"><input type="radio" name="value-range" value="25-50"><span>€25–50<small>Premium</small></span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <aside class="deposit-preview" aria-label="Your simulated deposit">
+                  <div class="preview-label">YOUR SIMULATED DEPOSIT<span>EST. VALUE</span></div>
+                  <div class="item-art deposit-art variant-0" id="deposit-art" aria-hidden="true"></div>
+                  <div class="deposit-details">
+                    <span class="item-category" id="deposit-category">CS2 SKIN</span>
+                    <h3 id="deposit-name">AWP | Atheris</h3>
+                    <strong id="deposit-value">€14.20</strong>
+                  </div>
+                  <div class="match-rule"><svg class="icon"><use href="#icon-shield"></use></svg><span id="match-rule-text">Matched within CS2 Skin · €10–25</span></div>
+                  <button class="button button-primary deposit-button" id="deposit-button" type="button"><svg class="icon"><use href="#icon-lock"></use></svg>Deposit &amp; Roll<svg class="icon button-arrow"><use href="#icon-arrow"></use></svg></button>
+                  <p class="demo-microcopy">Nothing is uploaded. This roll is fully simulated.</p>
+                </aside>
+              </div>
+
+              <div class="demo-panel roll-panel" id="demo-roll" hidden>
+                <div class="escrow-banner" id="escrow-banner">
+                  <span class="escrow-icon"><svg class="icon"><use href="#icon-shield"></use></svg></span>
+                  <div><strong id="escrow-title">Securing both items in escrow…</strong><span id="escrow-description">Verifying category and value band</span></div>
+                  <span class="escrow-badge" id="escrow-badge"><span class="spinner"></span>SECURING</span>
+                </div>
+
+                <div class="roulette-heading"><span>POTENTIAL MATCHES</span><span id="roll-band">CS2 SKIN · €10–25</span></div>
+                <div class="roulette-window" id="roulette-window" aria-hidden="true">
+                  <div class="roulette-fade roulette-fade-left"></div>
+                  <div class="roulette-fade roulette-fade-right"></div>
+                  <div class="roulette-marker"><span></span></div>
+                  <div class="roulette-track" id="roulette-track"></div>
+                </div>
+                <div class="roll-progress" aria-hidden="true"><span id="roll-progress-bar"></span></div>
+                <p class="roll-status"><svg class="icon"><use href="#icon-spark"></use></svg><span id="roll-status-text">Finding a surprise worth the wait…</span></p>
+              </div>
+
+              <div class="demo-panel result-panel" id="demo-result" hidden>
+                <div class="result-burst" id="result-burst" aria-hidden="true"></div>
+                <div class="result-topline">
+                  <span class="result-complete"><svg class="icon"><use href="#icon-check"></use></svg>SWAP COMPLETE</span>
+                  <span><svg class="icon"><use href="#icon-shield"></use></svg>Escrow released after both sides confirmed</span>
+                </div>
+                <div class="result-main">
+                  <div class="result-art-wrap">
+                    <div class="result-art-glow" aria-hidden="true"></div>
+                    <div class="item-art result-art variant-0" id="result-art" aria-hidden="true"></div>
+                    <span class="surprise-tag"><svg class="icon"><use href="#icon-spark"></use></svg>YOUR SURPRISE</span>
+                  </div>
+                  <div class="result-details">
+                    <span class="eyebrow">MYSTERY UNBOXED</span>
+                    <h3 id="result-title" tabindex="-1">AK-47 | Neon Rider</h3>
+                    <p id="result-meta">CS2 Skin · €10–25 value band</p>
+                    <div class="result-value-row"><strong id="result-value">€44.80</strong><span id="result-gain">+€30.60 value</span></div>
+                    <div class="value-comparison">
+                      <div><span>YOU DEPOSITED</span><strong id="result-deposit-value">€14.20</strong></div>
+                      <svg class="icon"><use href="#icon-arrow"></use></svg>
+                      <div><span>YOU RECEIVED</span><strong id="result-received-value">€44.80</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="confirmation-trail" aria-label="Completed escrow checks">
+                  <span><svg class="icon"><use href="#icon-check"></use></svg>Deposit secured</span>
+                  <span><svg class="icon"><use href="#icon-check"></use></svg>Value verified</span>
+                  <span><svg class="icon"><use href="#icon-check"></use></svg>Both sides confirmed</span>
+                </div>
+                <div class="result-actions">
+                  <button class="button button-primary" id="roll-again-button" type="button"><svg class="icon"><use href="#icon-spark"></use></svg>Roll again</button>
+                  <button class="button button-secondary" id="change-item-button" type="button">Change item</button>
+                </div>
+                <p class="demo-microcopy">A simulated outcome from the selected category and value band.</p>
+              </div>
+            </div>
+            <p class="visually-hidden" id="demo-announcer" role="status" aria-live="polite"></p>
+          </div>
+          <p class="demo-footnote reveal"><svg class="icon"><use href="#icon-lock"></use></svg>Demo items and values are illustrative. No real items, accounts, or payments are involved.</p>
+        </div>
+      </section>
+
+      <section class="section battle-section" id="battle" aria-labelledby="battle-title">
+        <div class="container">
+          <div class="section-heading split-heading reveal">
+            <div><span class="eyebrow">1V1 BATTLE MODE</span><h2 id="battle-title">Your item. Their item. One epic swap.</h2></div>
+            <p>Find a rival, lock in a secret pick, and open both boxes together. Same category, same value band, twice the tension.</p>
+          </div>
+
+          <div class="battle-shell reveal" id="battle-shell">
+            <div class="battle-topbar">
+              <div class="battle-mode-title"><span class="battle-mode-icon"><svg class="icon"><use href="#icon-transfer"></use></svg></span><span>Mystery Battle Arena<small>Head-to-head surprise exchange</small></span></div>
+              <span class="battle-online"><span class="status-dot"></span><strong id="battle-online-count">1,248</strong> PLAYERS ONLINE</span>
+            </div>
+
+            <div class="battle-arena" id="battle-arena">
+              <div class="arena-grid" aria-hidden="true"></div>
+              <div class="battle-side player-side" id="player-side">
+                <div class="battle-identity">
+                  <div class="battle-avatar player-avatar"><span>YOU</span><i></i></div>
+                  <div class="battle-identity-copy"><strong>You</strong><span>LEVEL 12 · CHALLENGER</span></div>
+                </div>
+                <div class="battle-card-slot" id="player-battle-slot"></div>
+              </div>
+
+              <div class="versus-column">
+                <span class="arena-phase" id="arena-phase">LOBBY</span>
+                <div class="vs-badge" id="vs-badge"><span>VS</span></div>
+                <span class="versus-caption" id="versus-caption">READY TO BATTLE</span>
+              </div>
+
+              <div class="battle-side opponent-side" id="opponent-side">
+                <div class="battle-identity" id="opponent-identity">
+                  <div class="battle-avatar opponent-avatar is-empty"><span>?</span><i></i></div>
+                  <div class="battle-identity-copy"><strong>Waiting…</strong><span>NO OPPONENT YET</span></div>
+                </div>
+                <div class="battle-card-slot" id="opponent-battle-slot"></div>
+              </div>
+            </div>
+
+            <div class="battle-live-bar">
+              <span class="live-indicator"><span class="status-dot"></span>LIVE</span>
+              <span id="battle-live-text" role="status" aria-live="polite">Choose your secret item, then find an opponent.</span>
+              <span class="thinking-dots" id="battle-thinking" aria-label="Opponent is thinking" hidden><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="battle-lobby" id="battle-lobby">
+              <div class="battle-rules">
+                <div class="battle-rules-title"><span class="eyebrow">ARENA RULES</span><strong>Both players enter on equal terms.</strong></div>
+                <div class="battle-selects">
+                  <label>Category<span class="battle-select-wrap"><select id="battle-category" aria-label="Battle item category"><option value="cs2">CS2 Skin</option><option value="gift">Gift Card</option><option value="game">Game Key</option><option value="subscription">Subscription Code</option></select></span></label>
+                  <label>Value range<span class="battle-select-wrap"><select id="battle-range" aria-label="Battle value range"><option value="5-10">€5–10</option><option value="10-25" selected>€10–25</option><option value="25-50">€25–50</option></select></span></label>
+                </div>
+              </div>
+
+              <div class="battle-pick-heading"><div><span class="eyebrow">YOUR SECRET PICK</span><h3>Choose what you bring to the arena.</h3></div><span><svg class="icon"><use href="#icon-lock"></use></svg>Hidden until the reveal</span></div>
+              <div class="battle-pick-grid" id="battle-pick-grid" role="group" aria-label="Choose your battle item"></div>
+              <div class="battle-action-row">
+                <p><svg class="icon"><use href="#icon-shield"></use></svg>Your received item always meets your item's value.</p>
+                <button class="button button-primary" id="find-opponent-button" type="button"><svg class="icon"><use href="#icon-spark"></use></svg><span>Find opponent</span><svg class="icon button-arrow"><use href="#icon-arrow"></use></svg></button>
+              </div>
+            </div>
+
+            <div class="battle-result" id="battle-result" hidden>
+              <div class="battle-result-heading">
+                <span class="result-complete"><svg class="icon"><use href="#icon-check"></use></svg>BATTLE COMPLETE</span>
+                <span class="eyebrow">ITEMS SWAPPED</span>
+                <h3 id="battle-result-title" tabindex="-1">Swap complete. Well played.</h3>
+                <p id="battle-result-subtitle">Same category. Same value band. A brand-new surprise.</p>
+              </div>
+              <div class="battle-result-summary">
+                <div class="battle-summary-card">
+                  <span>YOU GAVE</span>
+                  <div class="item-art battle-summary-art variant-0" id="battle-gave-art" aria-hidden="true"></div>
+                  <h4 id="battle-gave-name">AWP | Atheris</h4>
+                  <strong id="battle-gave-value">€14.20</strong>
+                </div>
+                <div class="battle-summary-arrow"><svg class="icon"><use href="#icon-transfer"></use></svg></div>
+                <div class="battle-summary-card is-received">
+                  <span>YOU RECEIVED</span>
+                  <div class="item-art battle-summary-art variant-1" id="battle-received-art" aria-hidden="true"></div>
+                  <h4 id="battle-received-name">AK-47 | Redline</h4>
+                  <strong id="battle-received-value">€18.40</strong>
+                </div>
+              </div>
+              <div class="battle-value-delta"><span>VALUE DIFFERENCE</span><strong id="battle-result-gain">+€4.20</strong><small id="battle-value-note">Your value guarantee held.</small></div>
+              <div class="battle-result-actions">
+                <button class="button button-primary" id="rematch-button" type="button"><svg class="icon"><use href="#icon-transfer"></use></svg>Rematch</button>
+                <button class="button button-secondary" id="new-opponent-button" type="button">Find new opponent</button>
+              </div>
+            </div>
+          </div>
+          <p class="battle-footnote reveal"><svg class="icon"><use href="#icon-lock"></use></svg>Opponents, activity, and outcomes are simulated. No real items enter the arena.</p>
+        </div>
+      </section>
+
+      <section class="section how-section" id="how-it-works" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-heading split-heading reveal">
+            <div><span class="eyebrow">HOW IT WORKS</span><h2 id="how-title">A fair swap in three simple steps.</h2></div>
+            <p>No awkward negotiating. No direct handoffs with strangers. Just deposit, let escrow do its job, and enjoy the reveal.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card reveal" style="--delay: 0ms">
+              <div class="step-card-top"><span class="step-number">01</span><span class="step-icon"><svg class="icon"><use href="#icon-deposit"></use></svg></span></div>
+              <h3>Deposit your item</h3>
+              <p>Choose a transferable digital item, its category, and the value band you want to swap within.</p>
+              <span class="step-caption">YOU SET THE VALUE FLOOR</span>
+            </article>
+            <article class="step-card reveal" style="--delay: 100ms">
+              <div class="step-card-top"><span class="step-number">02</span><span class="step-icon"><svg class="icon"><use href="#icon-lock"></use></svg></span></div>
+              <h3>We hold it in escrow</h3>
+              <p>Both items stay securely locked while the category, value, and two-sided confirmation are checked.</p>
+              <span class="step-caption">BOTH SIDES STAY PROTECTED</span>
+            </article>
+            <article class="step-card reveal" style="--delay: 200ms">
+              <div class="step-card-top"><span class="step-number">03</span><span class="step-icon"><svg class="icon"><use href="#icon-spark"></use></svg></span></div>
+              <h3>Unbox your surprise</h3>
+              <p>Receive a random item from another swapper in your category, always worth the same or more.</p>
+              <span class="step-caption">NEVER LESS THAN YOU GAVE</span>
+            </article>
+          </div>
+          <div class="how-note reveal"><span class="status-dot"></span><strong>The twist is what you get.</strong><span>Not whether the swap is fair.</span></div>
+        </div>
+      </section>
+
+      <section class="section trust-section" id="trust" aria-labelledby="trust-title">
+        <div class="container trust-layout">
+          <div class="trust-intro reveal">
+            <span class="eyebrow">BUILT ON CONFIDENCE</span>
+            <h2 id="trust-title">Surprise, without the uncertainty.</h2>
+            <p>The item stays a mystery. The protections don't. Every swap is designed around clear rules and a guaranteed value floor.</p>
+            <div class="guarantee-card">
+              <div class="guarantee-seal"><svg class="icon"><use href="#icon-shield"></use></svg><span></span></div>
+              <div class="guarantee-copy"><span>THE SWAPMYSTERY PROMISE</span><strong>Never receive less.</strong><p>Your deposited value becomes the minimum for every possible match.</p></div>
+              <div class="value-meter" aria-hidden="true">
+                <div><span>YOUR DEPOSIT</span><span>VALUE FLOOR</span></div>
+                <div class="meter-track"><span></span><i></i></div>
+                <small>Every eligible surprise starts here — and only goes up.</small>
+              </div>
+            </div>
+          </div>
+          <div class="trust-grid">
+            <article class="trust-card reveal" style="--delay: 0ms">
+              <span class="trust-icon"><svg class="icon"><use href="#icon-lock"></use></svg></span>
+              <h3>Escrow protection</h3>
+              <p>Items are held until both sides confirm. Neither person can walk away with the other's item.</p>
+              <span class="trust-tag">TWO-SIDED BY DESIGN</span>
+            </article>
+            <article class="trust-card reveal" style="--delay: 80ms">
+              <span class="trust-icon"><svg class="icon"><use href="#icon-scale"></use></svg></span>
+              <h3>Value guarantee</h3>
+              <p>Matches are restricted to your value band, with a received value that meets or beats your deposit.</p>
+              <span class="trust-tag">EQUAL OR HIGHER</span>
+            </article>
+            <article class="trust-card reveal" style="--delay: 160ms">
+              <span class="trust-icon"><svg class="icon"><use href="#icon-transfer"></use></svg></span>
+              <h3>Transferable items only</h3>
+              <p>Only items and codes that can legitimately change owners are eligible for a SwapMystery exchange.</p>
+              <span class="trust-tag">CLEAN OWNERSHIP</span>
+            </article>
+            <article class="trust-card reveal" style="--delay: 240ms">
+              <span class="trust-icon"><svg class="icon"><use href="#icon-fraud"></use></svg></span>
+              <h3>Fraud prevention</h3>
+              <p>Item verification, code checks, and controlled release work together to keep bad swaps out.</p>
+              <span class="trust-tag">CHECKED BEFORE RELEASE</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section categories-section" id="categories" aria-labelledby="categories-title">
+        <div class="container">
+          <div class="section-heading split-heading reveal">
+            <div><span class="eyebrow">PICK YOUR PLAYGROUND</span><h2 id="categories-title">A surprise for every kind of digital collector.</h2></div>
+            <p>Stay inside the category you love. Explore three value bands, from quick low-stakes swaps to premium reveals.</p>
+          </div>
+          <div class="categories-grid">
+            <article class="category-card reveal" style="--delay: 0ms">
+              <div class="category-visual"><span class="category-visual-grid"></span><svg class="icon"><use href="#icon-skin"></use></svg><span class="category-index">01 / SKINS</span><span class="popular-badge">POPULAR</span></div>
+              <div class="category-body"><h3>CS2 &amp; Steam skins</h3><p>Turn a familiar inventory item into your next loadout favorite.</p><ul class="example-list"><li><span>AWP | Atheris</span><strong>€9.80</strong></li><li><span>AK-47 | Redline</span><strong>€18.40</strong></li><li><span>M4A1-S | Night Terror</span><strong>€36.50</strong></li></ul><div class="category-footer"><span>€5–50 value bands</span><a href="#demo" class="category-try" data-category="cs2" aria-label="Try the CS2 skin demo">Try category<svg class="icon"><use href="#icon-arrow"></use></svg></a></div></div>
+            </article>
+            <article class="category-card reveal" style="--delay: 80ms">
+              <div class="category-visual"><span class="category-visual-grid"></span><svg class="icon"><use href="#icon-gift"></use></svg><span class="category-index">02 / CREDIT</span></div>
+              <div class="category-body"><h3>Gift cards</h3><p>Swap digital credit for a different store, subscription, or treat.</p><ul class="example-list"><li><span>Amazon Gift Card</span><strong>€10.00</strong></li><li><span>Steam Gift Card</span><strong>€20.00</strong></li><li><span>PlayStation Store</span><strong>€25.00</strong></li></ul><div class="category-footer"><span>€5–50 value bands</span><a href="#demo" class="category-try" data-category="gift" aria-label="Try the gift card demo">Try category<svg class="icon"><use href="#icon-arrow"></use></svg></a></div></div>
+            </article>
+            <article class="category-card reveal" style="--delay: 160ms">
+              <div class="category-visual"><span class="category-visual-grid"></span><svg class="icon"><use href="#icon-key"></use></svg><span class="category-index">03 / GAMES</span></div>
+              <div class="category-body"><h3>Game keys</h3><p>Trade a spare or finished adventure for an unexpected new world.</p><ul class="example-list"><li><span>Balatro</span><strong>€14.99</strong></li><li><span>Hades II</span><strong>€24.99</strong></li><li><span>Cyberpunk 2077</span><strong>€29.99</strong></li></ul><div class="category-footer"><span>€5–50 value bands</span><a href="#demo" class="category-try" data-category="game" aria-label="Try the game key demo">Try category<svg class="icon"><use href="#icon-arrow"></use></svg></a></div></div>
+            </article>
+            <article class="category-card reveal" style="--delay: 240ms">
+              <div class="category-visual"><span class="category-visual-grid"></span><svg class="icon"><use href="#icon-subscription"></use></svg><span class="category-index">04 / ACCESS</span></div>
+              <div class="category-body"><h3>Subscription codes</h3><p>Exchange unused prepaid time for a new entertainment lineup.</p><ul class="example-list"><li><span>Spotify Premium · 1 mo</span><strong>€11.99</strong></li><li><span>PlayStation Plus · 1 mo</span><strong>€15.99</strong></li><li><span>Game Pass Ultimate · 1 mo</span><strong>€17.99</strong></li></ul><div class="category-footer"><span>€5–50 value bands</span><a href="#demo" class="category-try" data-category="subscription" aria-label="Try the subscription code demo">Try category<svg class="icon"><use href="#icon-arrow"></use></svg></a></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section referral-section" id="referrals" aria-labelledby="referral-title">
+        <div class="container">
+          <div class="section-heading split-heading reveal">
+            <div><span class="eyebrow">INVITE FRIENDS, BOTH OF YOU WIN</span><h2 id="referral-title">Your friends get a free reroll. So do you.</h2></div>
+            <p>Share the surprise, not your wallet. Earn another chance at the perfect item for every friend who completes their first swap.</p>
+          </div>
+
+          <div class="referral-dashboard reveal" id="referral-dashboard">
+            <div class="referral-overview">
+              <div class="referral-profile">
+                <div class="referral-profile-avatar">T<span></span></div>
+                <div><span>YOUR REFERRAL HQ</span><strong>Taha's invite circle</strong></div>
+              </div>
+              <div class="referral-stats">
+                <div><span class="referral-stat-icon"><svg class="icon"><use href="#icon-users"></use></svg></span><p><strong id="qualified-friend-count">2</strong><span>QUALIFIED FRIENDS</span></p></div>
+                <div><span class="referral-stat-icon token-stat-icon"><svg class="icon"><use href="#icon-reroll"></use></svg></span><p><strong><span id="referral-token-count">1</span><small> EARNED</small></strong><span>REROLL TOKENS</span></p></div>
+              </div>
+            </div>
+
+            <div class="referral-grid">
+              <div class="referral-invite-panel">
+                <div class="referral-panel-heading"><div><span class="eyebrow">YOUR PERSONAL INVITE</span><h3>Bring a friend. Double the rerolls.</h3></div><span class="referral-demo-tag">DEMO</span></div>
+                <label class="referral-field-label" for="invite-link">Your invite link</label>
+                <div class="invite-link-control">
+                  <svg class="icon"><use href="#icon-transfer"></use></svg>
+                  <input id="invite-link" type="text" value="https://swapmystery.com/r/TAHA2026" readonly aria-label="Your personal invite link">
+                  <button class="button button-primary" id="copy-invite-button" type="button"><svg class="icon"><use href="#icon-copy"></use></svg><span>Copy link</span></button>
+                </div>
+                <div class="personal-code-row"><span>YOUR INVITE CODE</span><strong>TAHA2026</strong><span>One code. Unlimited good surprises.</span></div>
+
+                <div class="referral-benefit">
+                  <div class="reroll-token-large" aria-hidden="true"><svg class="icon"><use href="#icon-reroll"></use></svg><span>R</span></div>
+                  <div><span>THE TWO-WAY REWARD</span><h4>1 qualified friend = 2 free rerolls.</h4><p>After their first swap, you each receive one Reroll Token. Reject a revealed item once and roll again—no cash or item giveaway.</p></div>
+                </div>
+                <ol class="referral-mini-flow" aria-label="How referral rewards work">
+                  <li><span>01</span><strong>Friend joins</strong></li>
+                  <li><span>02</span><strong>First swap</strong></li>
+                  <li><span>03</span><strong>Both reroll</strong></li>
+                </ol>
+
+                <form class="referral-code-form" id="referral-code-form" novalidate>
+                  <label for="friend-code">Have a friend's code?</label>
+                  <div class="referral-code-input-row">
+                    <input id="friend-code" name="friend-code" type="text" placeholder="ENTER INVITE CODE" autocomplete="off" spellcheck="false" maxlength="24" aria-describedby="referral-code-error">
+                    <button class="button button-secondary" id="apply-code-button" type="submit">Apply code</button>
+                  </div>
+                  <p class="form-error" id="referral-code-error" role="alert"></p>
+                </form>
+                <div class="referral-code-reward" id="referral-code-reward" hidden role="status">
+                  <div class="code-reward-token"><svg class="icon"><use href="#icon-reroll"></use></svg><strong>+1</strong></div>
+                  <div class="code-reward-copy"><span id="code-reward-state">REWARD RESERVED</span><h4 id="code-reward-title">Your free reroll is waiting.</h4><p id="code-reward-description"></p></div>
+                  <button class="button button-secondary" id="simulate-referred-swap-button" type="button">Simulate first swap</button>
+                </div>
+              </div>
+
+              <div class="referral-rewards-panel">
+                <div class="referral-panel-heading"><div><span class="eyebrow">MILESTONE REWARDS</span><h3>The more, the luckier.</h3></div><svg class="icon referral-heading-icon"><use href="#icon-badge"></use></svg></div>
+                <div class="referral-progress-card">
+                  <div class="referral-progress-copy"><span id="next-milestone-label">NEXT: EARLY SUPPORTER</span><strong id="milestone-progress-count">2 / 3</strong></div>
+                  <div class="referral-progress-track" id="referral-progress-track" role="progressbar" aria-label="Progress to next referral milestone" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2"><span id="referral-progress-bar"></span></div>
+                  <p id="milestone-progress-note">1 more qualified friend to unlock your badge.</p>
+                </div>
+                <div class="milestone-list" id="milestone-list"></div>
+                <p class="milestone-cost-note"><svg class="icon"><use href="#icon-spark"></use></svg>Perks, not payouts. Every reward creates more ways to play.</p>
+              </div>
+            </div>
+
+            <div class="referral-friends-panel">
+              <div class="referral-friends-heading"><div><span class="eyebrow">YOUR INVITE CIRCLE</span><h3>Friend activity</h3></div><button class="button button-secondary" id="simulate-invite-button" type="button"><svg class="icon"><use href="#icon-users"></use></svg><span>Simulate an invite</span></button></div>
+              <ul class="referral-friend-list" id="referral-friend-list" aria-label="Invited friends and reward status"></ul>
+              <p class="visually-hidden" id="referral-announcer" role="status" aria-live="polite"></p>
+            </div>
+            <div class="referral-anti-abuse"><svg class="icon"><use href="#icon-shield"></use></svg><p><strong>Fair invites only.</strong> Rewards unlock only after a friend completes a real first swap. One reward per friend. Self-invites do not count.</p><span>ZERO-CASH REWARDS</span></div>
+          </div>
+          <p class="battle-footnote reveal"><svg class="icon"><use href="#icon-lock"></use></svg>Referral links, friends, rewards, and activity are simulated locally for this demo.</p>
+        </div>
+      </section>
+
+      <section class="section waitlist-section" id="waitlist" aria-labelledby="waitlist-title">
+        <div class="container">
+          <div class="waitlist-panel reveal">
+            <div class="waitlist-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="waitlist-copy">
+              <span class="eyebrow">GET FIRST ACCESS</span>
+              <h2 id="waitlist-title">Be first in line for the unexpected.</h2>
+              <p>Join the waitlist for early access, product drops, and launch updates. Your next favorite item could be one swap away.</p>
+              <div class="waitlist-social">
+                <div class="avatar-stack" aria-hidden="true"><span>JM</span><span>AK</span><span>RS</span><span>+</span></div>
+                <p><strong id="waitlist-count">2,847</strong><span>people already waiting</span></p>
+              </div>
+            </div>
+            <div class="waitlist-form-card">
+              <div class="form-card-top"><span>PRIVATE BETA</span><span>INVITE 001</span></div>
+              <form id="waitlist-form" novalidate>
+                <label for="waitlist-email">Where should we send your invite?</label>
+                <div class="email-control">
+                  <svg class="icon"><use href="#icon-mail"></use></svg>
+                  <input type="email" id="waitlist-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="email-error waitlist-privacy">
+                </div>
+                <p class="form-error" id="email-error" role="alert"></p>
+                <button class="button button-primary" type="submit">Reserve my spot<svg class="icon"><use href="#icon-arrow"></use></svg></button>
+                <p class="privacy-note" id="waitlist-privacy"><svg class="icon"><use href="#icon-lock"></use></svg>No spam. Demo signup is stored only in this browser.</p>
+              </form>
+              <div class="waitlist-success" id="waitlist-success" hidden role="status">
+                <span class="success-icon"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                <span class="eyebrow">SPOT RESERVED</span>
+                <h3>You're on the list.</h3>
+                <p>We'll save the surprise for launch day.</p>
+                <strong id="success-email"></strong>
+                <button class="text-button" id="different-email-button" type="button">Use a different email</button>
+              </div>
+              <div class="form-card-bottom"><span class="status-dot"></span>EARLY ACCESS · ZERO COMMITMENT</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div><a class="brand" href="#top" aria-label="SwapMystery home"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 13 7.2v15.6L18 33 5 25.8V10.2L18 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m5 10.2 13 7.3 13-7.3M18 17.5V33" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Swap<span>Mystery</span></span></a><p>Trade the familiar. Unbox the unexpected.</p></div>
+        <nav class="footer-links" aria-label="Footer navigation"><a href="#">Privacy</a><a href="#">Terms</a><a href="mailto:hello@swapmystery.example">Contact</a></nav>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="current-year">2026</span> SwapMystery</span><span>Concept demo — no real items, accounts, or payments.</span></div>
+    </footer>
+  </div>
+</body>
+</html>
