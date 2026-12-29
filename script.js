@@ -1,4 +1,4 @@
-/* SwapMystery front-end demo — no network calls or backend required. */
+/* SwapMystery interactive front-end demo. */
 (() => {
   'use strict';
 
@@ -341,14 +341,19 @@
     reveals.forEach((element) => element.classList.add('is-visible'));
   }
 
-  // Waitlist: deliberately local-only for this front-end concept demo.
+  // Waitlist: submit directly to Formspree, with local duplicate prevention.
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdezbvyv';
   const waitlistForm = $('#waitlist-form');
   const emailInput = $('#waitlist-email');
   const emailError = $('#email-error');
   const successPanel = $('#waitlist-success');
+  const waitlistSubmitButton = $('#waitlist-submit-button');
+  const defaultSubmitButtonContent = waitlistSubmitButton.innerHTML;
+  const waitlistReferral = (new URLSearchParams(window.location.search).get('ref') || '').trim();
   const countElement = $('#waitlist-count');
   let storedSignup = null;
   let counterVisible = false;
+  let waitlistSubmitting = false;
 
   function readSignup() {
     try {
@@ -385,14 +390,15 @@
     else countElement.textContent = number.format(target);
   }
 
-  function showSuccess() {
+  function showSuccess(alreadyJoined = false) {
     waitlistForm.hidden = true;
     successPanel.hidden = false;
+    $('#waitlist-success-title').textContent = alreadyJoined ? "You're already on the list." : "You're on the list.";
     $('#success-email').textContent = storedSignup.email;
   }
 
   storedSignup = readSignup();
-  if (storedSignup) showSuccess();
+  if (storedSignup) showSuccess(true);
   updateCount(false);
 
   if ('IntersectionObserver' in window) {
@@ -428,29 +434,48 @@
     }
   });
 
-  waitlistForm.addEventListener('submit', (event) => {
+  waitlistForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (waitlistSubmitting) return;
+    if (storedSignup) {
+      showSuccess(true);
+      return;
+    }
     const email = validateEmail();
     if (!email) {
       emailInput.focus();
       return;
     }
-    storedSignup = saveSignup(email);
-    updateCount(true);
-    showSuccess();
-    successPanel.focus?.({ preventScroll: true });
-  });
 
-  $('#different-email-button').addEventListener('click', () => {
-    storedSignup = null;
-    try { localStorage.removeItem(STORAGE_KEY); } catch (_) { /* No-op when storage is unavailable. */ }
-    successPanel.hidden = true;
-    waitlistForm.hidden = false;
-    emailInput.value = '';
+    waitlistSubmitting = true;
+    waitlistSubmitButton.disabled = true;
+    waitlistSubmitButton.setAttribute('aria-busy', 'true');
+    waitlistSubmitButton.innerHTML = '<span class="spinner" aria-hidden="true"></span>Saving your spot…';
+    emailInput.readOnly = true;
     emailError.textContent = '';
-    emailInput.setAttribute('aria-invalid', 'false');
-    updateCount(true);
-    emailInput.focus();
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'waitlist', referral: waitlistReferral })
+      });
+      if (!response.ok) throw new Error(`Formspree returned ${response.status}`);
+
+      storedSignup = saveSignup(email);
+      updateCount(true);
+      showSuccess(false);
+      successPanel.focus({ preventScroll: true });
+    } catch (_) {
+      emailError.textContent = 'We couldn’t save your spot. Please check your connection and try again.';
+      emailInput.focus();
+    } finally {
+      waitlistSubmitting = false;
+      waitlistSubmitButton.disabled = false;
+      waitlistSubmitButton.removeAttribute('aria-busy');
+      waitlistSubmitButton.innerHTML = defaultSubmitButtonContent;
+      emailInput.readOnly = false;
+    }
   });
 
   // 1v1 Battle Mode: a timed, fully simulated opponent and swap sequence.

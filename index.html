@@ -650,16 +650,15 @@
                   <input type="email" id="waitlist-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="email-error waitlist-privacy">
                 </div>
                 <p class="form-error" id="email-error" role="alert"></p>
-                <button class="button button-primary" type="submit">Reserve my spot<svg class="icon"><use href="#icon-arrow"></use></svg></button>
-                <p class="privacy-note" id="waitlist-privacy"><svg class="icon"><use href="#icon-lock"></use></svg>No spam. Demo signup is stored only in this browser.</p>
+                <button class="button button-primary" id="waitlist-submit-button" type="submit">Reserve my spot<svg class="icon"><use href="#icon-arrow"></use></svg></button>
+                <p class="privacy-note" id="waitlist-privacy"><svg class="icon"><use href="#icon-lock"></use></svg>No spam. We'll only email you about your early-access invite.</p>
               </form>
-              <div class="waitlist-success" id="waitlist-success" hidden role="status">
+              <div class="waitlist-success" id="waitlist-success" hidden role="status" tabindex="-1">
                 <span class="success-icon"><svg class="icon"><use href="#icon-check"></use></svg></span>
                 <span class="eyebrow">SPOT RESERVED</span>
-                <h3>You're on the list.</h3>
+                <h3 id="waitlist-success-title">You're on the list.</h3>
                 <p>We'll save the surprise for launch day.</p>
                 <strong id="success-email"></strong>
-                <button class="text-button" id="different-email-button" type="button">Use a different email</button>
               </div>
               <div class="form-card-bottom"><span class="status-dot"></span>EARLY ACCESS · ZERO COMMITMENT</div>
             </div>
